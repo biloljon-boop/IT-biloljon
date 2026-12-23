@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Академияи Билол</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: system-ui, sans-serif; line-height: 1.5; color: #f1f5f9; background: radial-gradient(circle at top, #1e1b4b, #020617 70%) fixed; }
+  header { padding: 34px 16px; text-align: center; background: linear-gradient(135deg, #2563eb, #7c3aed); border-radius: 0 0 28px 28px; box-shadow: 0 10px 30px rgba(124,58,237,.35); }
+  header h1 { margin: 0; font-size: 26px; }
+  header p { margin: 6px 0 0; opacity: .85; }
+  main { padding: 16px; max-width: 700px; margin: auto; }
+  nav { display: flex; overflow-x: auto; gap: 8px; padding: 12px; position: sticky; top: 0; z-index: 1; background: rgba(2,6,23,.9); }
+  .card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); padding: 20px; margin: 14px 0; border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.3); animation: paydo .4s ease; }
+  @keyframes paydo { from { opacity: 0; transform: translateY(12px); } }
+  h2 { margin-top: 4px; }
+  h3 { margin: 0 0 6px; color: #a5b4fc; }
+  input, textarea { width: 100%; padding: 14px; margin: 8px 0; font-size: 16px; color: #fff; background: #0f172a; border: 1px solid #334155; border-radius: 12px; outline: none; }
+  input:focus, textarea:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(129,140,248,.3); }
+  textarea { height: 200px; font-family: monospace; }
+  button, a.btn { display: inline-block; background: linear-gradient(135deg, #22c55e, #0ea5e9); color: #fff; border: none; padding: 12px 20px; margin: 5px 0; border-radius: 12px; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  button:active, a.btn:active { transform: scale(.96); }
+  #darupaz { width: 100%; }
+  nav button { background: #1e293b; margin: 0; padding: 10px 14px; border-radius: 30px; }
+  nav button.faol { background: linear-gradient(135deg, #2563eb, #7c3aed); }
+  pre { background: #020617; color: #86efac; padding: 14px; border-radius: 12px; border-left: 4px solid #7c3aed; overflow-x: auto; }
+  progress { height: 14px; accent-color: #22c55e; }
+  iframe { width: 100%; height: 250px; background: #fff; border: none; border-radius: 14px; }
+  #khato { color: #fca5a5; }
+  .hidden { display: none; }
+  .javob button { display: block; width: 100%; background: #1e293b; border: 1px solid #334155; white-space: normal; }
+  header { background: linear-gradient(120deg, #2563eb, #7c3aed, #db2777, #2563eb); background-size: 300% 300%; animation: rang 8s ease infinite; }
+  @keyframes rang { 50% { background-position: 100% 50%; } }
+  header h1 { font-size: 28px; text-shadow: 0 4px 12px rgba(0,0,0,.35); }
+  nav { backdrop-filter: blur(12px); }
+  #darvoza .card { margin-top: 30px; border: 2px solid transparent; background: linear-gradient(#111033, #111033) padding-box, linear-gradient(135deg, #38bdf8, #a78bfa, #f472b6) border-box; box-shadow: 0 0 40px rgba(139,92,246,.35); text-align: center; }
+  #darvoza h2::before { content: "🔐"; display: block; font-size: 44px; }
+  #safha .card { border-top: 4px solid var(--r, #818cf8); }
+  #safha .card:nth-of-type(4n+1) { --r: #38bdf8; }
+  #safha .card:nth-of-type(4n+2) { --r: #a78bfa; }
+  #safha .card:nth-of-type(4n+3) { --r: #f472b6; }
+  #safha .card:nth-of-type(4n) { --r: #fbbf24; }
+  #safha h3 { color: var(--r); font-size: 21px; }
+  a.btn, #safha button { box-shadow: 0 6px 16px rgba(14,165,233,.25); }
+  summary { padding: 12px; margin: 6px 0; background: #1e293b; border-radius: 10px; font-weight: 600; }
+  pre { white-space: pre-wrap; }
+  .elon { text-align: center; }
+  .elon a.btn { display: block; }
+  nav { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }
+  nav button { border-radius: 14px; font-size: 13px; padding: 10px 4px; border: 1px solid #334155; box-shadow: 0 4px 0 #020617; }
+  nav button.faol { box-shadow: 0 0 16px rgba(139,92,246,.8); }
+  .tur { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tur button { padding: 22px 8px; font-size: 19px; }
+  .javob .variant.sabz { background: #15803d; }
+  .javob .variant.surkh { background: #b91c1c; }
+  #ovozbtn { display: block; margin: 0 0 0 auto; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎓 Академияи Билол</h1>
+  <p>Барномасозиро аз сифр омӯзед</p>
+</header>
+
+<div id="vurud" class="hidden"></div>
+
+<main id="darvoza">
+  <div class="card">
+    <h2>Воридшавӣ</h2>
+    <input id="login" placeholder="Логин" autocapitalize="off" required>
+    <input id="parol" type="password" placeholder="Парол" required>
+    <button type="button" id="darupaz" onclick="darom()">Ворид шудан</button>
+    <p id="khato"></p>
+    <noscript>JavaScript хомӯш аст. Файлро дар Chrome кушоед.</noscript>
+  </div>
+  <div class="card elon">
+    <h3>🤖 Бот, 🎮 бозӣ ва 🌐 сайт сохтанро омӯзед</h3>
+    <p>Барои дарсҳо ба администратор ё саҳифаи расмии мо нависед.</p>
+    <a class="btn" href="tel:+992874790008">📞 874790008</a>
+    <a class="btn" href="https://instagram.com/bilol.cod" target="_blank">📷 Instagram: bilol.cod</a>
+  </div>
+</main>
+
+<div id="barnoma" class="hidden">
+  <nav>
+    <button data-s="asosi">🏠 Асосӣ</button>
+    <button data-s="darsho">📚 Дарсҳо</button>
+    <button data-s="kitobho">📖 Китобҳо</button>
+    <button data-s="sanjish">✅ Санҷиш</button>
+    <button data-s="muharrir">💻 Муҳаррир</button>
+    <button data-s="tamos">📞 Тамос</button>
+  </nav>
+  <main id="safha"></main>
+</div>
+
+<script>
+// Хонандагон (танҳо барои машқ)
+const honandagon = [
+  { login: "talaba01", parol: "279936" },
+  { login: "talaba02", parol: "864999" },
+  { login: "talaba03", parol: "514402" },
+  { login: "talaba04", parol: "603013" },
+  { login: "talaba05", parol: "603141" },
+  { login: "talaba06", parol: "979278" },
+  { login: "talaba07", parol: "880825" },
+  { login: "talaba08", parol: "766250" },
+  { login: "talaba09", parol: "145040" },
+  { login: "talaba10", parol: "801955" },
+  { login: "talaba11", parol: "227678" },
+  { login: "talaba12", parol: "536204" },
+  { login: "talaba13", parol: "749658" },
+  { login: "talaba14", parol: "802588" },
+  { login: "talaba15", parol: "421433" }
+];
+
+// Забонҳо: nom, kitob, darsho [сарлавҳа, шарҳ, мисол], savolho [савол, ҷавобҳо, рақами дуруст (аз 0)]
+const zabonho = [
+  { nom: "HTML", kitob: "https://developer.mozilla.org/ru/docs/Web/HTML",
+    darsho: [
+      ["HTML чист?", "HTML сохтори саҳифаро месозад. Он аз тегҳо иборат аст. Бисёр тегҳо кушода ва пӯшида мешаванд.", "<p>Ин матн аст</p>"],
+      ["Сарлавҳаҳо", "Сарлавҳаҳо аз h1 то h6 мешаванд. h1 калонтарин аст.", "<h1>Калон</h1>\n<h3>Хурдтар</h3>"],
+      ["Пайванд ва расм", "Теги a пайванд месозад, теги img расм мегузорад.", "<a href=\"https://google.com\">Google</a>\n<img src=\"rasm.jpg\" alt=\"Расм\">"]
+    ],
+    savolho: [
+      ["Кадом тег сарлавҳаи калонтарин аст?", ["<h6>", "<h1>", "<p>"], 1],
+      ["Кадом тег пайванд месозад?", ["<a>", "<link>", "<url>"], 0],
+      ["Расм бо кадом тег гузошта мешавад?", ["<image>", "<pic>", "<img>"], 2],
+      ["Абзаци матн кадом тег аст?", ["<p>", "<t>", "<text>"], 0],
+      ["Суроғаи пайванд дар кадом атрибут навишта мешавад?", ["src", "href", "alt"], 1]
+    ] },
+  { nom: "CSS", kitob: "https://developer.mozilla.org/ru/docs/Web/CSS",
+    darsho: [
+      ["CSS чист?", "CSS ранг, андоза ва шакли саҳифаро муайян мекунад.", "h1 {\n  color: red;\n}"],
+      ["Класс ва id", "Класс бо нуқта, id бо # интихоб мешавад.", ".card { padding: 10px; }\n#login { width: 100%; }"],
+      ["Ҷойгиркунӣ", "padding фосилаи дарунӣ, margin фосилаи берунӣ аст.", "div {\n  padding: 10px;\n  margin: 20px;\n}"]
+    ],
+    savolho: [
+      ["Ранги матнро чӣ иваз мекунад?", ["color", "text", "font"], 0],
+      ["Класс бо кадом аломат интихоб мешавад?", ["#", ".", "@"], 1],
+      ["Ранги замина кадом аст?", ["color", "bg", "background"], 2],
+      ["Фосилаи дарунӣ чӣ ном дорад?", ["padding", "margin", "border"], 0],
+      ["Андозаи ҳарф кадом аст?", ["text-size", "font-size", "size"], 1]
+    ] },
+  { nom: "JavaScript", kitob: "https://learn.javascript.ru/",
+    darsho: [
+      ["Тағйирёбанда", "Тағйирёбанда маълумотро нигоҳ медорад. let тағйир меёбад, const не.", "let sin = 15;\nconst ism = \"Билол\";"],
+      ["Шарт", "if санҷида, амалро танҳо ҳангоми дуруст будани шарт иҷро мекунад.", "if (sin > 10) {\n  alert(\"Калон\");\n} else {\n  alert(\"Хурд\");\n}"],
+      ["Функсия", "Функсия кодест, ки онро борҳо даъват кардан мумкин аст.", "function salom(ism) {\n  return \"Салом, \" + ism;\n}"]
+    ],
+    savolho: [
+      ["Қимати тағйирнаёбанда бо чӣ эълон мешавад?", ["let", "var", "const"], 2],
+      ["Равзанаи паём бо чӣ мебарояд?", ["alert()", "print()", "msg()"], 0],
+      ["Шарт бо кадом калима оғоз мешавад?", ["for", "if", "when"], 1],
+      ["\"2\" + 3 чӣ медиҳад?", ["5", "\"23\"", "хато"], 1],
+      ["Функсия бо кадом калима эълон мешавад?", ["function", "def", "func"], 0]
+    ] },
+  { nom: "Python", kitob: "https://docs.python.org/ru/3/tutorial/",
+    darsho: [
+      ["Чоп ва тағйирёбанда", "print матнро чоп мекунад. Барои тағйирёбанда навъ навиштан лозим нест.", "ism = \"Билол\"\nprint(\"Салом\", ism)"],
+      ["Шарт", "Баъди шарт ду нуқта меояд ва сатрҳои дарун бо фосила навишта мешаванд.", "sin = 15\nif sin > 10:\n    print(\"Калон\")\nelse:\n    print(\"Хурд\")"],
+      ["Давр", "for амалро такрор мекунад.", "for i in range(3):\n    print(i)   # 0, 1, 2"]
+    ],
+    savolho: [
+      ["Кадом функсия матнро чоп мекунад?", ["print()", "echo()", "write()"], 0],
+      ["Шарҳ (комментарий) бо чӣ оғоз мешавад?", ["//", "#", "--"], 1],
+      ["range(3) кадом ададҳоро медиҳад?", ["1, 2, 3", "0, 1, 2, 3", "0, 1, 2"], 2],
+      ["input() чӣ бармегардонад?", ["матн (str)", "адад (int)", "рӯйхат"], 0],
+      ["2 ** 3 ба чанд баробар аст?", ["6", "8", "9"], 1]
+    ] },
+  { nom: "C++", kitob: "https://www.learncpp.com/",
+    darsho: [
+      ["Барномаи аввал", "Барнома аз main оғоз мешавад. cout маълумотро чоп мекунад.", "#include <iostream>\nint main() {\n  std::cout << \"Салом\";\n}"],
+      ["Навъҳо", "Дар C++ навъи тағйирёбанда навишта мешавад.", "int sin = 15;\ndouble vazn = 50.5;\nbool ha = true;"],
+      ["Давр", "for амалро чанд бор такрор мекунад.", "for (int i = 0; i < 3; i++) {\n  std::cout << i;\n}"]
+    ],
+    savolho: [
+      ["Барои чоп чӣ истифода мешавад?", ["print", "cout", "say"], 1],
+      ["Адади бутун кадом навъ аст?", ["int", "double", "char"], 0],
+      ["Барномаи C++ аз куҷо оғоз мешавад?", ["start()", "begin()", "main()"], 2],
+      ["Дар охири амр чӣ мегузоранд?", [".", ";", ":"], 1],
+      ["Барои ворид кардани маълумот чӣ лозим аст?", ["cin", "cout", "scan"], 0]
+    ] },
+  { nom: "Java", kitob: "https://dev.java/learn/",
+    darsho: [
+      ["Барномаи аввал", "Дар Java код дар дохили класс навишта мешавад ва аз main оғоз мешавад.", "public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Салом\");\n  }\n}"],
+      ["Навъҳо", "Барои матн String, барои адади бутун int.", "String ism = \"Билол\";\nint sin = 15;"],
+      ["Шарт", "if мисли дигар забонҳо кор мекунад.", "if (sin > 10) {\n  System.out.println(\"Калон\");\n}"]
+    ],
+    savolho: [
+      ["Барнома аз кадом метод оғоз мешавад?", ["start", "run", "main"], 2],
+      ["Навъи матн кадом аст?", ["String", "text", "str"], 0],
+      ["Чоп кардан дар Java кадом аст?", ["print.line()", "System.out.println()", "echo"], 1],
+      ["Класс бо кадом калима эълон мешавад?", ["class", "object", "struct"], 0],
+      ["Кадомаш адади бутун аст?", ["boolean", "int", "String"], 1]
+    ] },
+  { nom: "PHP", kitob: "https://www.php.net/manual/ru/",
+    darsho: [
+      ["PHP чист?", "PHP дар сервер кор мекунад. Код дар дохили <?php навишта мешавад.", "<?php\necho \"Салом\";\n?>"],
+      ["Тағйирёбанда", "Номи тағйирёбанда бо аломати $ оғоз мешавад.", "$ism = \"Билол\";\necho \"Салом, \" . $ism;"],
+      ["Массив", "Массив чанд қиматро нигоҳ медорад.", "$zabon = [\"HTML\", \"PHP\"];\necho $zabon[0];"]
+    ],
+    savolho: [
+      ["Тағйирёбанда бо чӣ оғоз мешавад?", ["$", "#", "@"], 0],
+      ["Барои чоп чӣ истифода мешавад?", ["cout", "echo", "say"], 1],
+      ["Матнҳо бо кадом аломат пайваст мешаванд?", ["+", "&", "."], 2],
+      ["PHP дар куҷо иҷро мешавад?", ["дар сервер", "танҳо дар браузер", "дар клавиатура"], 0],
+      ["Рақами элементи аввали массив чанд аст?", ["1", "0", "-1"], 1]
+    ] },
+  { nom: "SQL", kitob: "https://www.w3schools.com/sql/",
+    darsho: [
+      ["Гирифтани маълумот", "SELECT маълумотро аз ҷадвал мегирад. * маънои ҳамаи сутунҳо.", "SELECT * FROM honandagon;"],
+      ["Шарт", "WHERE танҳо сатрҳои лозимиро интихоб мекунад.", "SELECT ism FROM honandagon\nWHERE sin > 14;"],
+      ["Илова кардан", "INSERT сатри нав илова мекунад.", "INSERT INTO honandagon (ism, sin)\nVALUES ('Али', 15);"]
+    ],
+    savolho: [
+      ["Барои гирифтани маълумот чӣ лозим аст?", ["TAKE", "SELECT", "GET"], 1],
+      ["Сатри нав бо чӣ илова мешавад?", ["INSERT", "ADD ROW", "NEW"], 0],
+      ["Шарт бо кадом калима навишта мешавад?", ["IF", "WHEN", "WHERE"], 2],
+      ["Сатрро чӣ нест мекунад?", ["DELETE", "CLEAR", "ERASE"], 0],
+      ["Тағйир додани маълумот кадом амр аст?", ["CHANGE", "UPDATE", "EDIT"], 1]
+    ] }
+];
+
+// Саволҳои иловагӣ: "савол~ҷавоби дуруст~нодуруст~нодуруст"
+const ilova = {
+HTML: `HTML чиро месозад?~сохтори саҳифа~базаи маълумот~вирус
+Рӯйхати рақамдор кадом тег аст?~<ol>~<ul>~<dl>
+Рӯйхати нуқтадор кадом тег аст?~<ul>~<ol>~<list>
+Банди рӯйхат кадом тег аст?~<li>~<it>~<item>
+Тегхои намоён дар кадом қисм навишта мешаванд?~<body>~<head>~<meta>
+Номи саҳифа дар варақаи браузер кадом тег аст?~<title>~<h1>~<name>
+Кадом тег ҷадвал месозад?~<table>~<grid>~<tab>
+Сатри ҷадвал кадом аст?~<tr>~<td>~<row>
+Катаки ҷадвал кадом аст?~<td>~<tr>~<cell>
+Гузаштан ба сатри нав кадом аст?~<br>~<nl>~<lb>
+Хати уфуқӣ кадом тег аст?~<hr>~<line>~<br>
+Майдони воридкунӣ кадом аст?~<input>~<enter>~<write>
+Барои расм суроғаи файл дар куҷост?~src~href~link
+Матни ивазкунандаи расм кадом атрибут аст?~alt~title-text~info
+Кадом тег тугма месозад?~<button>~<press>~<btn>
+Матни ғафс (муҳим) кадом тег аст?~<strong>~<fat>~<big-text>
+Услуби CSS дар кадом тег навишта мешавад?~<style>~<css>~<design>
+JavaScript дар кадом тег навишта мешавад?~<script>~<js>~<code-run>
+Барои ҳарфҳои тоҷикӣ кадом рамзгузорӣ лозим аст?~UTF-8~ASCII~MP3
+Шарҳ дар HTML чӣ хел аст?~<!-- шарҳ -->~// шарҳ~# шарҳ`,
+CSS: `CSS барои чӣ лозим аст?~ороиши саҳифа~ҳисобкунӣ~нигоҳ доштани парол
+id бо кадом аломат интихоб мешавад?~#~.~*
+Фосилаи берунӣ чӣ ном дорад?~margin~padding~gap-out
+Чорчӯбаи элемент кадом аст?~border~frame~line
+Кунҷҳоро чӣ гирд мекунад?~border-radius~corner~round
+Матнро ба марказ чӣ меорад?~text-align: center~text-center: yes~align: middle-text
+Ғафсии ҳарфро чӣ муайян мекунад?~font-weight~font-bold~text-thick
+Навъи ҳарфро чӣ муайян мекунад?~font-family~font-name~letter
+Барои пинҳон кардани элемент чӣ лозим аст?~display: none~hide: yes~show: off
+Кадомаш чандирӣ (flex) фаъол мекунад?~display: flex~flex: on~position: flex
+Паҳноӣ кадом аст?~width~height~size-x
+Баландӣ кадом аст?~height~width~tall
+Шаффофиятро чӣ муайян мекунад?~opacity~visible~alpha-level
+Сояи қуттӣ кадом аст?~box-shadow~shadow-box~drop
+Ҳолати мушак болои элемент кадом аст?~:hover~:over~:mouse
+Барои экранҳои гуногун чӣ истифода мешавад?~@media~@screen-size~@phone
+Ранги сафед кадом аст?~#ffffff~#000000~#ff0000
+Андозаи ҳарф нисбат ба решаи саҳифа кадом воҳид аст?~rem~px~cm
+Аниматсия бо кадом қоида сохта мешавад?~@keyframes~@animate~@move
+Ҳамаи элементҳоро чӣ интихоб мекунад?~*~all~&`,
+JavaScript: `JavaScript асосан барои чӣ аст?~ҳаракат ва амал дар сайт~танҳо ранг~танҳо сохтор
+Шарҳи яксатра бо чӣ оғоз мешавад?~//~#~<!--
+Паёмро ба консол чӣ мебарорад?~console.log()~print()~echo()
+Баробарии қатъӣ кадом аст?~===~=~=>
+Массив бо кадом қавс навишта мешавад?~[ ]~( )~< >
+Объект бо кадом қавс навишта мешавад?~{ }~[ ]~( )
+Дарозии массив кадом аст?~length~size()~count
+Ба охири массив чӣ илова мекунад?~push()~add()~append()
+Элементро аз рӯи id чӣ меёбад?~getElementById()~findId()~getTag()
+typeof 5 чӣ медиҳад?~"number"~"int"~"string"
+10 % 3 ба чанд баробар аст?~1~3~0
+"5" === 5 чӣ медиҳад?~false~true~хато
+Ҳангоми пахш кардан кадом ҳодиса мешавад?~onclick~onpush~ontap-button
+Матни элементро чӣ иваз мекунад?~textContent~innerColor~value-text
+Матнро ба адад чӣ мегардонад?~Number()~String()~Text()
+Давр бо кадом калима навишта мешавад?~for~loop~repeat
+Аз функсия натиҷаро чӣ бармегардонад?~return~send~back
+Қимати мантиқӣ кадом аст?~true~"ҳа"~10
+Интизор шудан бо чӣ мешавад?~setTimeout()~wait()~sleep()
+Маълумотро дар браузер чӣ нигоҳ медорад?~localStorage~console~alert`,
+Python: `Тамомшавии файли Python чӣ аст?~.py~.pt~.python
+Рӯйхат бо кадом қавс навишта мешавад?~[ ]~{ }~< >
+Луғат бо кадом қавс навишта мешавад?~{ }~[ ]~" "
+Ба рӯйхат чӣ илова мекунад?~append()~push()~add()
+Дарозиро чӣ мешуморад?~len()~length()~size()
+Функсия бо кадом калима эълон мешавад?~def~function~func
+10 // 3 ба чанд баробар аст?~3~3.33~1
+10 % 3 ба чанд баробар аст?~1~3~0
+Матнро ба адади бутун чӣ мегардонад?~int()~str()~num()
+type(5.5) чист?~float~int~str
+Шарти дуюм бо чӣ навишта мешавад?~elif~else if~elsif
+Давр то вақте ки шарт дуруст аст кадом аст?~while~until~repeat
+Аз давр баромадан бо чӣ аст?~break~stop~exit-loop
+Китобхона бо чӣ пайваст мешавад?~import~include~using
+Қимати дуруст кадом аст?~True~true~TRUE
+Баробариро бо чӣ месанҷанд?~==~=~:=:
+Синф бо кадом калима эълон мешавад?~class~object~struct
+Индекси элементи аввал чанд аст?~0~1~-0.5
+Хаторо бо чӣ мегиранд?~try / except~try / catch~if / error
+"Ab" * 2 чӣ медиҳад?~"AbAb"~"Ab2"~хато`,
+'C++': `Тамомшавии файли C++ кадом аст?~.cpp~.c++x~.cp3
+cout дар кадом китобхона аст?~<iostream>~<math>~<string>
+Матн кадом навъ аст?~string~int~bool
+Як ҳарф кадом навъ аст?~char~string~float
+Адади касрӣ кадом навъ аст?~double~int~bool
+Қимати мантиқӣ кадом навъ аст?~bool~char~long
+Шарҳи яксатра кадом аст?~//~#~--
+Шарт бо кадом калима оғоз мешавад?~if~when~case-if
+10 / 3 бо int чанд аст?~3~3.33~4
+Боқимондаи тақсим кадом аломат аст?~%~/~mod
+Яктоӣ зиёд кардан кадом аст?~i++~i**~++=i
+Давр бо шарт кадом аст?~while~loop~until
+Сатри нав кадом аст?~std::endl~std::line~std::br
+Қимати тағйирнаёбанда бо чӣ эълон мешавад?~const~let~final
+Массиви 5 адади бутун кадом аст?~int a[5];~int a(5 items);~array a = 5;
+Индекси аввали массив чанд аст?~0~1~-1
+return 0 дар main чиро мефаҳмонад?~бомуваффақият анҷом ёфт~хато шуд~такрор кун
+Синф бо кадом калима эълон мешавад?~class~def~type-new
+Функсияе, ки чизе барнамегардонад, кадом навъ дорад?~void~null~empty
+Суроғаи тағйирёбандаро чӣ мегирад?~&~$~@`,
+Java: `Тамомшавии файли Java кадом аст?~.java~.jv~.class-src
+Java-ро кӣ иҷро мекунад?~JVM~HTML~CSS
+Адади касрӣ кадом навъ аст?~double~int~char
+Қимати мантиқӣ кадом навъ аст?~boolean~bool~logic
+Як ҳарф кадом навъ аст?~char~String~byte-text
+Объекти нав бо кадом калима сохта мешавад?~new~make~create
+Ворос (мерос) бо кадом калима аст?~extends~inherits~from
+Қимати тағйирнаёбанда бо чӣ аст?~final~const-val~fixed
+Шарҳи яксатра кадом аст?~//~#~%%
+Дар охири амр чӣ мегузоранд?~;~.~:
+Китобхона бо чӣ пайваст мешавад?~import~include~require
+Давр кадом аст?~for~each-time~loop
+Дарозии массив кадом аст?~length~size()~count()
+Матнҳоро чӣ гуна муқоиса мекунанд?~equals()~=~compare-text
+Аз метод натиҷаро чӣ бармегардонад?~return~give~output
+Методе, ки чизе барнамегардонад, кадом аст?~void~null~none
+Методи дастрас барои ҳама кадом аст?~public~private~hidden
+Методи дастрас танҳо дар дохили класс?~private~public~open
+Хаторо бо чӣ мегиранд?~try / catch~try / except~on / error
+Android-барномаҳо бо Java навишта мешаванд?~ҳа~не, ҳеҷ гоҳ~танҳо бозиҳо бо CSS`,
+PHP: `Тамомшавии файли PHP кадом аст?~.php~.ph~.pp
+Коди PHP бо чӣ оғоз мешавад?~<?php~<php>~<%php%>
+Маълумоти форма бо усули POST дар куҷост?~$_POST~$POST~#post
+Маълумот аз суроға дар куҷост?~$_GET~$URL~$_ADDR
+Шарҳи яксатра кадом аст?~//~<!--~%%
+Функсия бо кадом калима эълон мешавад?~function~d
